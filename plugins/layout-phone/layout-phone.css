@@ -1012,12 +1012,38 @@ html[data-plugin-skin="layout-phone"] .layout-phone-pages > #planner-section:not
   overflow: hidden;
 }
 
-html[data-plugin-skin="layout-phone"] #planner-section .planner-shell,
-html[data-plugin-skin="layout-phone"] #planner-section .planner-body,
-html[data-plugin-skin="layout-phone"] #planner-section .planner-calendar-wrap,
-html[data-plugin-skin="layout-phone"] #planner-section #calendar {
+html[data-plugin-skin="layout-phone"] #planner-section .planner-shell {
   height: 100%;
   min-height: 0;
+}
+
+html[data-plugin-skin="layout-phone"] #planner-section .planner-body {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+}
+
+html[data-plugin-skin="layout-phone"] #planner-section .planner-calendar-wrap,
+html[data-plugin-skin="layout-phone"] #planner-section #calendar {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+}
+
+html[data-plugin-skin="layout-phone"] #planner-section .planner-side {
+  position: relative;
+  flex: 0 0 auto;
+  width: auto;
+  max-height: 34%;
+  overflow: auto;
+  border-left: 0;
+  border-top: 1px solid var(--tt-border);
+  z-index: 2;
+}
+
+html[data-plugin-skin="layout-phone"] #planner-section.is-agenda-hidden .planner-side {
+  display: none !important;
 }
 
 /* Option: compact rows. */
