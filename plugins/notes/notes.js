@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const PROFILE_SCRIPT = "app/ui-profile.js?v=20261201-ios-audio";
+  const PROFILE_SCRIPT = "app/ui-profile.js?v=20261201-ios-audio-2";
 
   function showMessage(root, message) {
     root.replaceChildren();
