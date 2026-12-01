@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const PROFILE_SCRIPT = "app/ui-profile.js?v=20261027-enochian-persist";
+  const PROFILE_SCRIPT = "app/ui-profile.js?v=20261201-ios-record";
 
   function showMessage(root, message) {
     root.replaceChildren();
