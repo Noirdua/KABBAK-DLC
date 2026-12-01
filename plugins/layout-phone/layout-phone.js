@@ -517,6 +517,11 @@
           window.TarotChromeUi?.showSidebarOnly?.(layout);
           return;
         }
+        const currentSection = String(ui.getActiveSection?.() || "");
+        if ((currentSection === "journal" || currentSection === "notes")
+          && window.ProfileUi?.handleInternalBack?.()) {
+          return;
+        }
         ui.goBack();
       });
       settingsEl.addEventListener("click", () => {

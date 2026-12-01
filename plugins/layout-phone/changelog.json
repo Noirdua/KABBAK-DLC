@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "1.5.1",
+      "date": "2026-12-01",
+      "notes": [
+        "The app-bar Back button returns from a Journal entry to the Journal home instead of leaving the section."
+      ]
+    },
+    {
       "version": "1.4.2",
       "date": "2026-09-22",
       "notes": [

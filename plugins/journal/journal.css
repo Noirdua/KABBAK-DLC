@@ -15,9 +15,106 @@
   box-sizing: border-box;
 }
 
-.journal-view-diary .profile-quicknote,
-.journal-view-diary #profile-note-new {
+.journal-view-diary .profile-quicknote {
   display: none !important;
+}
+
+.journal-home {
+  display: grid;
+  gap: 12px;
+  margin: 6px 0 14px;
+}
+
+.journal-home-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 8px;
+}
+
+.journal-stat {
+  display: grid;
+  gap: 2px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--tt-border);
+  background: var(--tt-bg-deep);
+  text-align: center;
+}
+
+.journal-stat strong {
+  font-size: 18px;
+  line-height: 1.1;
+  color: var(--tt-text-bright);
+}
+
+.journal-stat span {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tt-text-muted);
+}
+
+.journal-day-header {
+  margin: 12px 2px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tt-text-muted);
+}
+
+.journal-day-header:first-child {
+  margin-top: 4px;
+}
+
+.journal-history-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.journal-history-attachment {
+  display: grid;
+  gap: 4px;
+  max-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--tt-border);
+  border-radius: 8px;
+  background: var(--tt-bg);
+}
+
+.journal-history-thumb {
+  width: 100%;
+  max-height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+
+.journal-history-audio {
+  width: 210px;
+  max-width: 100%;
+  height: 34px;
+}
+
+.journal-history-video {
+  width: 220px;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.journal-history-download {
+  font-size: 12px;
+  color: var(--tt-accent);
+}
+
+.journal-history-attachment-name {
+  font-size: 10px;
+  color: var(--tt-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .journal-diary-history {
@@ -76,5 +173,12 @@
   .profile-notes-panel--page {
     margin: 8px;
     padding: 12px;
+  }
+  .journal-home-stats {
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  }
+  .journal-history-audio,
+  .journal-history-video {
+    width: 100%;
   }
 }
