@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const PROFILE_SCRIPT = "app/ui-profile.js?v=20261201-journal-home-2";
+  const PROFILE_SCRIPT = "app/ui-profile.js?v=20261204-journal-save";
 
   function showMessage(root, message) {
     root.replaceChildren();

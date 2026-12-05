@@ -25,6 +25,10 @@
   margin: 6px 0 14px;
 }
 
+.journal-home[hidden] {
+  display: none !important;
+}
+
 .journal-home-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
