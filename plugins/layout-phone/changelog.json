@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "1.5.3",
+      "date": "2026-12-08",
+      "notes": [
+        "Removed the font-size: 0 rule on the detail Back/Next buttons that could render them blank; the arrow glyphs now come from the markup."
+      ]
+    },
+    {
       "version": "1.5.2",
       "date": "2026-12-08",
       "notes": [
