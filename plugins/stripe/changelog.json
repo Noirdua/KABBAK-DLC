@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "version": "1.1.0",
+      "date": "2026-12-07",
+      "notes": [
+        "Fix: invoice.paid renewals (Basil and older shapes) read the price and subscription correctly and never wipe the roles a subscription granted; cancellation revokes exactly those roles.",
+        "Security: roles come from a server-side price → role map (priceRoles) or the tier's Provider Plan Id. metadata.roles is ignored unless allowMetadataRoles is on and the role is in grantableRoles. Admin/owner/moderator-level roles are never granted.",
+        "Fix: an unpaid checkout.session.completed (async payment methods) no longer revokes access; access is granted on checkout.session.async_payment_succeeded or invoice.paid.",
+        "Stripe event ids are applied once and out-of-order events are ignored per subscription.",
+        "Event log and state are written atomically."
+      ]
+    },
+    {
       "version": "1.0.0",
       "date": "2026-09-22",
       "notes": [
