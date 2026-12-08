@@ -1,4 +1,7 @@
 {
   "webhookSecret": "",
-  "grantAccessLevel": true
+  "grantAccessLevel": true,
+  "priceRoles": {},
+  "allowMetadataRoles": false,
+  "grantableRoles": []
 }
