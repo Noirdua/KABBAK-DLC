@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out KABBAK-DLC
+        uses: actions/checkout@v4
+        with:
+          path: KABBAK-DLC
+      # All four KABBAK repos are public, so the default GITHUB_TOKEN can
+      # check them out as siblings. No KABBAK_CI_TOKEN secret is required.
+      - name: Check out KABBAK-API
+        uses: actions/checkout@v4
+        with:
+          repository: Noirdua/KABBAK-API
+          path: KABBAK-API
+      - name: Check out KABBAK-GUI
+        uses: actions/checkout@v4
+        with:
+          repository: Noirdua/KABBAK-GUI
+          path: KABBAK-GUI
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+          cache-dependency-path: |
+            KABBAK-API/package-lock.json
+            KABBAK-GUI/package-lock.json
+      - name: Install API dependencies
+        run: npm ci
+        working-directory: KABBAK-API
+      - name: Install GUI dependencies
+        run: npm ci
+        working-directory: KABBAK-GUI
+      - name: Run DLC tests
+        working-directory: KABBAK-DLC
+        env:
+          KABBAK_API_ROOT: ${{ github.workspace }}/KABBAK-API
+          KABBAK_GUI_ROOT: ${{ github.workspace }}/KABBAK-GUI
+        run: node --test tests/*.test.js

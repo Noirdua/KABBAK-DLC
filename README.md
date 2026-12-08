@@ -1,5 +1,7 @@
 # KABBAK DLC
 
+[![CI](https://github.com/Noirdua/KABBAK-DLC/actions/workflows/ci.yml/badge.svg)](https://github.com/Noirdua/KABBAK-DLC/actions/workflows/ci.yml)
+
 Downloadable content repository for the KABBAK API server. Add decks, text sources, and packs — clients fetch them on-demand after `migrate:data`.
 
 ## Folder Structure
@@ -274,4 +276,8 @@ npm run dlc -- update
 npm run dlc -- list
 npm run dlc -- install --name "New Deck" --rebuild
 ```
+
+## Continuous integration
+
+GitHub Actions (`.github/workflows/ci.yml`) runs `node --test tests/*.test.js` on push and pull request to `master`. This repo has no `package.json`; the tests load Express and helpers from a sibling KABBAK-API checkout, and jsdom/DOMPurify from a sibling KABBAK-GUI checkout. Both repos are public, so CI checks them out with the default `GITHUB_TOKEN` (no `KABBAK_CI_TOKEN` secret). Override the locations with `KABBAK_API_ROOT` and `KABBAK_GUI_ROOT` when running the tests locally.
 
