@@ -1099,9 +1099,10 @@ html[data-plugin-skin="layout-phone"] .layout-phone-pages .detail-heading button
   font-size: 13px;
 }
 
+/* Prev/next show a real arrow glyph from the markup; never zero the font size
+   here or the button renders blank. */
 html[data-plugin-skin="layout-phone"] .layout-phone-pages .detail-heading button.detail-sequence-btn[id$="-prev"],
 html[data-plugin-skin="layout-phone"] .layout-phone-pages .detail-heading button.detail-sequence-btn[id$="-next"] {
   min-width: 36px;
   padding: 0;
-  font-size: 0;
 }
