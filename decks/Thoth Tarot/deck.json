@@ -7,12 +7,12 @@
   },
   "majors": {
     "mode": "trump-template",
-    "template": "{number}.png",
+    "template": "{number}.webp",
     "numberPad": 2
   },
   "minors": {
     "mode": "suit-base-and-rank-order",
-    "template": "{number}.png",
+    "template": "{number}.webp",
     "numberPad": 2,
     "suitBase": {
       "wands": 22,

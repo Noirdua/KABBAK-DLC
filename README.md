@@ -10,7 +10,7 @@ Downloadable content repository for the KABBAK API server. Add decks, text sourc
 decks/                 ← Tarot deck folders (one per deck)
   Rider Waite/
     deck.json
-    00-TheFool.png
+    00-TheFool.webp
 texts/                 ← Text source folders (one per source)
   Gospel of Philip/
     text.json
@@ -127,13 +127,13 @@ no root catalog index to regenerate.
   "majors": {
     "mode": "trump-map",
     "cards": {
-      "0": "00-TheFool.png",
-      "1": "01-TheMagician.png"
+      "0": "00-TheFool.webp",
+      "1": "01-TheMagician.webp"
     }
   },
   "minors": {
     "mode": "suit-prefix-and-rank-order",
-    "template": "{suit}{index}.png",
+    "template": "{suit}{index}.webp",
     "indexStart": 1,
     "indexPad": 2,
     "suitPrefix": { "cups": "Cups", "swords": "Swords", "wands": "Wands", "disks": "Pentacles" },
