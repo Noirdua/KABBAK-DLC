@@ -7,5 +7,8 @@
   "public": false,
   "server": {
     "entry": "server.js"
-  }
+  },
+  "publicRoutes": [
+    "POST /webhook"
+  ]
 }

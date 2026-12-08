@@ -9,5 +9,8 @@
   "public": true,
   "server": {
     "entry": "server.js"
-  }
+  },
+  "publicRoutes": [
+    "GET /demo-access"
+  ]
 }

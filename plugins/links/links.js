@@ -16,6 +16,17 @@
     }
   }
 
+  // Only http(s) and mailto links, plus relative URLs, may become an href;
+  // anything else (javascript:, data:, vbscript:, file:, ...) is dropped.
+  function safeLinkHref(url) {
+    const raw = String(url || "").trim();
+    if (!raw) return "";
+    const compact = raw.replace(/[\u0000-\u0020\u007f-\u009f]/g, "").toLowerCase();
+    const scheme = /^([a-z][a-z0-9+.-]*):/.exec(compact);
+    if (!scheme) return raw;
+    return ["http", "https", "mailto"].includes(scheme[1]) ? raw : "";
+  }
+
   function faviconOf(url) {
     const host = hostOf(url);
     return host ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64` : "";
@@ -78,9 +89,16 @@
       visible.forEach((link, index) => {
         const card = document.createElement("a");
         card.className = "links-card";
-        card.href = link.url;
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
+        const href = safeLinkHref(link.url);
+        if (href) {
+          card.href = href;
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+        } else {
+          card.classList.add("is-blocked");
+          card.setAttribute("aria-disabled", "true");
+          card.title = "Link blocked: only http, https and mailto links are allowed.";
+        }
         card.style.setProperty("--i", String(index));
         const custom = String(link.image || "").trim();
         const icon = /^https?:\/\//i.test(custom)
