@@ -21,7 +21,9 @@ const DEFAULT_TRIAL_DAYS = 14;
 // Users → Settings). Legacy keys (defaultAccessLevel/defaultTtlDays/maxAccounts)
 // are still read for compatibility.
 const DEFAULT_SETTINGS = Object.freeze({
-  enabled: true,
+  // Off by default: /demo-access hands out a live shared API key, so the
+  // operator has to turn the demo button on explicitly.
+  enabled: false,
   allowRemote: false,
   demoAccessLevel: DEFAULT_ACCESS_LEVEL,
   trialAccessLevel: DEFAULT_ACCESS_LEVEL,
@@ -226,18 +228,49 @@ function normalizeSettings(raw) {
     return `${proto}://${host}`;
   }
 
+  function isTruthyEnv(name) {
+    return ["1", "true", "yes", "on"].includes(String(process.env[name] || "").trim().toLowerCase());
+  }
+
+  // Real client IP as the API resolves it (req.ip honours KABBAK_TRUST_PROXY).
+  function clientIp(request) {
+    return String(request.ip || "").trim().replace(/^::ffff:/i, "");
+  }
+
+  function isLoopbackIp(ip) {
+    return ip === "::1" || /^127\./.test(ip);
+  }
+
+  // Behind a same-host reverse proxy with trust proxy off, req.ip is the proxy
+  // (loopback) for every internet visitor. Proxy headers on a request while
+  // trust proxy is off therefore mean "not provably local".
+  function cameThroughUntrustedProxy(request) {
+    if (request.app?.get?.("trust proxy")) {
+      return false;
+    }
+    const headers = request.headers || {};
+    return Boolean(headers["x-forwarded-for"] || headers["x-real-ip"] || headers.forwarded);
+  }
+
   function isDemoAccessAllowed(request, settings) {
     if (!settings.enabled) {
       return false;
     }
-    const raw = String(process.env.KABBAK_DEMO_ACCESS || "").trim().toLowerCase();
-    if (["1", "true", "yes", "on"].includes(raw)) {
+    if (isTruthyEnv("KABBAK_DEMO_ACCESS")) {
       return true;
     }
     if (settings.allowRemote) {
       return true;
     }
-    return isLoopbackOrPrivateIp(request.ip || request.socket?.remoteAddress);
+    if (cameThroughUntrustedProxy(request)) {
+      return false;
+    }
+    const ip = clientIp(request);
+    if (isLoopbackIp(ip)) {
+      return true;
+    }
+    // Private LAN / Tailscale clients only when the operator opts in.
+    return isTruthyEnv("KABBAK_DEMO_ACCESS_ALLOW_PRIVATE") && isLoopbackOrPrivateIp(ip);
   }
 
   router.get("/demo-access", (request, response) => {
