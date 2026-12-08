@@ -230,6 +230,28 @@ pack that references a folder which does not exist. Packs cannot contain packs.
 Because a pack is pure metadata, the API reads `pack.json` from git without
 downloading decks or texts.
 
+### Plugin server routes (`plugins/<name>/manifest.json`)
+
+A plugin with a `"server": { "entry": "server.js" }` entry gets routes under
+`/api/v1/plugins/<name>/server/...`. Since KABBAK-API's plugin hardening these
+routes **require an API key by default**. List the routes that must work
+without a key in `publicRoutes` (older API versions ignore the field):
+
+```json
+"publicRoutes": ["POST /webhook", "GET /demo-access", "GET /items/:id", "/status/*"]
+```
+
+Each entry is `[METHOD ]/path`; `:name` matches one path segment and a trailing
+`/*` matches everything below. Public routes must still validate their input
+(signatures, rate limits, feature flags). The server entry and every local
+module it `require`s are never served to browsers; only client files
+(`entry`, `css`, images, JSON, etc.) are. A third-party plugin that predates
+`publicRoutes` can be kept working with `KABBAK_PLUGIN_LEGACY_PUBLIC_ROUTES=<name>`
+on the API while it is updated.
+
+Bundled plugins: `demo-users` declares `GET /demo-access`, `stripe` declares
+`POST /webhook`; everything else they expose needs a key.
+
 ## Full Workflow
 
 ```
