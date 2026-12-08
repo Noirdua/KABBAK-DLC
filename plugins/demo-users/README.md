@@ -67,8 +67,6 @@ Admin → Plugins & DLC → Demo Users → Settings. Keys:
 | --- | --- | --- |
 | `enabled` | `false` | Master switch; when off the gate hides the demo button and `/demo-access` returns no key |
 | `allowRemote` | `false` | Allow the gate off loopback (returns a live key — trusted hosts only) |
-
-The local check uses the API's `req.ip`, so behind a reverse proxy set `KABBAK_TRUST_PROXY` (for example `loopback`) in the API. When trust proxy is off and a request carries `X-Forwarded-For`/`X-Real-IP`/`Forwarded`, it is treated as not local. Private LAN/Tailscale clients are only treated as local with `KABBAK_DEMO_ACCESS_ALLOW_PRIVATE=1`.
 | `demoAccessLevel` | `premium` | Access level when a new demo account omits one |
 | `trialAccessLevel` | `demoAccessLevel` | Access level when a new trial account omits one |
 | `defaultTrialDays` | `14` | Trial length (days) applied to new trials; `0` = no expiry |
@@ -77,6 +75,8 @@ The local check uses the API's `req.ip`, so behind a reverse proxy set `KABBAK_T
 | `gateAccountId` | `""` | Default demo account the gate logs into; blank = first active |
 | `supportEmail` | `""` | Support email shown in the expired-trial message |
 | `supportPhone` | `""` | Optional support phone shown in the expired-trial message |
+
+The local check uses the API's `req.ip`, so behind a reverse proxy set `KABBAK_TRUST_PROXY` (for example `loopback`) in the API. When trust proxy is off and a request carries `X-Forwarded-For`/`X-Real-IP`/`Forwarded`, it is treated as not local. Private LAN/Tailscale clients are only treated as local with `KABBAK_DEMO_ACCESS_ALLOW_PRIVATE=1`.
 
 The support email/phone are read by the core trial-expired login error. Leave
 either blank to omit it; with both blank the message stays the generic
