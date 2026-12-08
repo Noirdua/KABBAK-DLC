@@ -1084,3 +1084,24 @@ html[data-plugin-skin="layout-phone"] [data-page-settings-trigger] {
 html[data-plugin-skin="layout-phone"] .alpha-gematria-toolbar {
   display: none;
 }
+
+/* --- Compact detail header ------------------------------------------------ */
+/* The detail title, subtitle, Back/Next and Actions share one row, so the
+   44px native button sizing is relaxed inside .detail-heading. */
+
+html[data-plugin-skin="layout-phone"] .layout-phone-pages .detail-heading h2 {
+  font-size: 20px;
+}
+
+html[data-plugin-skin="layout-phone"] .layout-phone-pages .detail-heading button[class*="btn"]:not(.list-item) {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+html[data-plugin-skin="layout-phone"] .layout-phone-pages .detail-heading button.detail-sequence-btn[id$="-prev"],
+html[data-plugin-skin="layout-phone"] .layout-phone-pages .detail-heading button.detail-sequence-btn[id$="-next"] {
+  min-width: 36px;
+  padding: 0;
+  font-size: 0;
+}

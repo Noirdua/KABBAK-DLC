@@ -40,6 +40,21 @@
     return AUDIO_EXTENSIONS.has(`.${name.split(".").pop()}`);
   }
 
+  // True on a phone-sized device even without the phone skin, so the full
+  // desktop control bar never takes over the app bar on a phone.
+  function isPhoneSized() {
+    try {
+      if (!window.matchMedia) return false;
+      // A narrow viewport at mount, or a touch device with a phone-sized
+      // screen (stays true when a phone rotates to landscape).
+      if (window.matchMedia("(max-width: 720px)").matches) return true;
+      const screenMin = Math.min(window.screen?.width || Infinity, window.screen?.height || Infinity);
+      return window.matchMedia("(pointer: coarse)").matches && screenMin <= 900;
+    } catch (_error) {
+      return false;
+    }
+  }
+
   function isPhoneHost() {
     try {
       if (document.documentElement.getAttribute("data-kabbak-native") === "1") return true;
@@ -608,6 +623,9 @@
           onClick: () => setOpen(sheetEl.hidden)
         });
       } else {
+        // No rail (default skin on a phone): a compact icon-only button in
+        // the app bar that toggles the sheet.
+        miniEl.classList.add("mp-mini--bar");
         root.appendChild(miniEl);
       }
 
@@ -667,9 +685,9 @@
   host.register({
     id: "music-player",
     name: "Music Player",
-    version: "2.7.0",
+    version: "2.8.0",
     mount(containerEl, helpers) {
-      const isPhone = isPhoneHost();
+      const isPhone = isPhoneHost() || isPhoneSized();
       let ui = null;
       let disposed = false;
       const init = async () => {
