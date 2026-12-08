@@ -10,13 +10,13 @@
   },
   "majors": {
     "mode": "trump-template",
-    "template": "major/page_{number}.png",
+    "template": "major/page_{number}.webp",
     "numberPad": 3
   },
   "minors": {
     "mode": "split-number-template",
     "courts": {
-      "template": "court/page_{number}.png",
+      "template": "court/page_{number}.webp",
       "suitBase": {
         "wands": 34,
         "cups": 30,
@@ -39,7 +39,7 @@
       "numberPad": 3
     },
     "smalls": {
-      "template": "minor/page_{number}.png",
+      "template": "minor/page_{number}.webp",
       "suitBase": {
         "wands": 38,
         "cups": 48,

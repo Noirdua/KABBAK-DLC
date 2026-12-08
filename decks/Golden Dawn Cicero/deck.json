@@ -4,37 +4,37 @@
   "majors": {
     "mode": "trump-map",
     "cards": {
-      "0": "major/00.png",
-      "1": "major/01.png",
-      "2": "major/02.png",
-      "3": "major/03.png",
-      "4": "major/04.png",
-      "5": "major/05.png",
-      "6": "major/06.png",
-      "7": "major/07.png",
-      "8": "major/08.png",
-      "9": "major/09.png",
-      "10": "major/10.png",
-      "11": "major/11.png",
-      "12": "major/12.png",
-      "13": "major/13.png",
+      "0": "major/00.webp",
+      "1": "major/01.webp",
+      "2": "major/02.webp",
+      "3": "major/03.webp",
+      "4": "major/04.webp",
+      "5": "major/05.webp",
+      "6": "major/06.webp",
+      "7": "major/07.webp",
+      "8": "major/08.webp",
+      "9": "major/09.webp",
+      "10": "major/10.webp",
+      "11": "major/11.webp",
+      "12": "major/12.webp",
+      "13": "major/13.webp",
       "14": [
-        "major/14.png",
-        "major/15.png"
+        "major/14.webp",
+        "major/15.webp"
       ],
-      "15": "major/16.png",
-      "16": "major/17.png",
-      "17": "major/18.png",
-      "18": "major/19.png",
-      "19": "major/20.png",
-      "20": "major/21.png",
-      "21": "major/22.png"
+      "15": "major/16.webp",
+      "16": "major/17.webp",
+      "17": "major/18.webp",
+      "18": "major/19.webp",
+      "19": "major/20.webp",
+      "20": "major/21.webp",
+      "21": "major/22.webp"
     }
   },
   "minors": {
     "mode": "split-number-template",
     "smalls": {
-      "template": "minor/{number}.png",
+      "template": "minor/{number}.webp",
       "suitBase": {
         "wands": 23,
         "cups": 33,
@@ -44,7 +44,7 @@
       "numberPad": 2
     },
     "courts": {
-      "template": "court/{number}.png",
+      "template": "court/{number}.webp",
       "suitBase": {
         "wands": 63,
         "cups": 67,
