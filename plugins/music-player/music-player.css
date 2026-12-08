@@ -477,3 +477,14 @@ html.kabbak-mp-sheet-open,
 html.kabbak-mp-sheet-open body {
   overflow: hidden;
 }
+
+/* Icon-only app-bar button used when there is no phone rail. */
+.mp-mini--bar {
+  min-height: 36px;
+  max-width: none;
+  padding: 6px 10px;
+}
+
+.mp-mini--bar .mp-mini-label {
+  display: none;
+}

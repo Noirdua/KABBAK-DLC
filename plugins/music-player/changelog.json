@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "2.8.0",
+      "date": "2026-12-08",
+      "notes": [
+        "Phone-sized screens now always get the compact player (a Music button that pops the player sheet up and down) even without the phone skin, so the full control bar no longer takes over the top title bar. Desktop is unchanged."
+      ]
+    },
+    {
       "version": "2.7.0",
       "date": "2026-09-19",
       "notes": [

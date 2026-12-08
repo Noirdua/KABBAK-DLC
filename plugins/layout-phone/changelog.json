@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "1.5.2",
+      "date": "2026-12-08",
+      "notes": [
+        "Compact detail headers: the title, subtitle, Back/Next arrows and Actions button share one row; the native 44px button sizing is relaxed inside the detail header."
+      ]
+    },
+    {
       "version": "1.5.1",
       "date": "2026-12-01",
       "notes": [
