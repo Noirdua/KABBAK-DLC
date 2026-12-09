@@ -316,19 +316,30 @@
       function ensureSearch() {
         const items = ui.listNav();
         const searchItem = items.find((item) => item.type === "search") || null;
-        sheetSearchEl.innerHTML = "";
         if (!searchItem) {
           sheetSearchEl.hidden = true;
           return;
         }
         sheetSearchEl.hidden = false;
-        const input = document.createElement("input");
-        input.type = "search";
-        input.placeholder = searchItem.label || "Search menu…";
-        input.addEventListener("input", () => {
-          window.TaroTimeMenuPlugin?.applySearchFilter?.(input.value);
-        });
-        sheetSearchEl.appendChild(input);
+        let input = sheetSearchEl.querySelector("input");
+        if (!(input instanceof HTMLInputElement)) {
+          sheetSearchEl.replaceChildren();
+          input = document.createElement("input");
+          input.type = "search";
+          input.autocomplete = "off";
+          input.autocapitalize = "off";
+          input.spellcheck = false;
+          input.enterKeyHint = "search";
+          input.addEventListener("input", () => {
+            window.TaroTimeMenuPlugin?.applySearchFilter?.(input.value);
+          });
+          input.addEventListener("keydown", (event) => {
+            event.stopPropagation();
+          });
+          sheetSearchEl.appendChild(input);
+        }
+        const placeholder = searchItem.label || "Search menu…";
+        if (input.placeholder !== placeholder) input.placeholder = placeholder;
       }
 
       function appendNavButton(parent, item, active) {
