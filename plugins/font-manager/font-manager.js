@@ -602,14 +602,32 @@
     };
   }
 
-  if (window.TaroTimePluginHost && typeof window.TaroTimePluginHost.register === "function") {
-    window.TaroTimePluginHost.register({
-      id: PLUGIN_ID,
-      name: "Font Manager",
-      version: "1.0.0",
-      section: { id: "font-manager", label: "Fonts" },
-      mount
-    });
+  function registerFontManager() {
+    const host = window.TaroTimePluginHost;
+    if (!host) return false;
+    if (typeof host.register === "function") {
+      host.register({
+        id: PLUGIN_ID,
+        name: "Font Manager",
+        version: "1.0.0",
+        section: { id: "font-manager", label: "Fonts" },
+        mount
+      });
+    }
+    if (typeof host.registerAdminPage === "function") {
+      host.registerAdminPage({
+        id: PLUGIN_ID,
+        label: "Fonts",
+        title: "Fonts",
+        description: "Upload text fonts and assign them. I Ching, Greek, and Enochian symbol faces stay in the API font catalog.",
+        mount
+      });
+    }
+    return true;
+  }
+
+  if (!registerFontManager()) {
+    document.addEventListener("plugin-host:ready", registerFontManager, { once: true });
   }
 
   hideNonAdminNav();
