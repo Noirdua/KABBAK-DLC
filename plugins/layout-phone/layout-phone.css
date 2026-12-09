@@ -91,9 +91,6 @@ html[data-plugin-skin="layout-phone"]:not([data-kabbak-native]) .layout-phone {
   padding: calc(6px + env(safe-area-inset-top, 0px)) calc(6px + env(safe-area-inset-right, 0px)) 6px calc(6px + env(safe-area-inset-left, 0px));
   border-bottom: 1px solid var(--tt-border);
   background: var(--tt-bg);
-  background: color-mix(in srgb, var(--tt-bg) 92%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
 }
 
 .layout-phone-back,
@@ -183,6 +180,7 @@ html[data-plugin-skin="layout-phone"]:not([data-kabbak-native]) .layout-phone {
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   background: var(--tt-page-bg);
@@ -207,9 +205,6 @@ html[data-plugin-skin="layout-phone"]:not([data-kabbak-native]) .layout-phone {
   align-items: stretch;
   border-top: 1px solid var(--tt-border);
   background: var(--tt-bg-deep);
-  background: color-mix(in srgb, var(--tt-bg-deep) 94%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -662,9 +657,17 @@ html[data-plugin-skin="layout-phone"] .layout-phone-pages button[class*="btn"]:n
   transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
 }
 
-html[data-plugin-skin="layout-phone"] .layout-phone-pages button[class*="btn"]:not(.list-item):not(.cube-rotation-btn):active {
+html[data-plugin-skin="layout-phone"] .layout-phone-pages button[class*="btn"]:not(.list-item):not(.cube-rotation-btn):not(.tarot-deck-variant):not(.tarot-variant-switcher-image):active {
   transform: scale(0.97);
   opacity: 0.88;
+}
+
+html[data-plugin-skin="layout-phone"] .tarot-deck-variant,
+html[data-plugin-skin="layout-phone"] .tarot-deck-variant:hover,
+html[data-plugin-skin="layout-phone"] .tarot-deck-variant:active,
+html[data-plugin-skin="layout-phone"] .tarot-variant-switcher-image,
+html[data-plugin-skin="layout-phone"] .tarot-variant-switcher-img {
+  transform: none;
 }
 
 html[data-plugin-skin="layout-phone"] .layout-phone-pages button[class*="btn"]:disabled {

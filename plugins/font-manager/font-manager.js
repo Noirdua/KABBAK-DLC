@@ -3,10 +3,13 @@
 
   const PLUGIN_ID = "font-manager";
   const SERVER_BASE = "/api/v1/plugins/font-manager/server";
-  const STACKS = ["main", "display", "arabic", "enochian", "cjk"];
+  const STACKS = ["main", "display", "hebrew", "greek", "iching", "arabic", "enochian", "cjk"];
   const STACK_LABELS = {
     main: "Main text",
     display: "Display / headings",
+    hebrew: "Hebrew",
+    greek: "Greek",
+    iching: "I Ching",
     arabic: "Arabic",
     enochian: "Enochian",
     cjk: "CJK"
@@ -16,6 +19,7 @@
     ["hebrew", "Hebrew"],
     ["greek", "Greek"],
     ["arabic", "Arabic"],
+    ["iching", "I Ching"],
     ["enochian", "Enochian"],
     ["cjk", "CJK"],
     ["custom", "Custom range"]
@@ -139,8 +143,13 @@
           families.push(font.family);
         }
       }
+      const value = families.map((family) => `"${family}"`).join(", ");
+      if (stack === "iching") {
+        if (families.length) root.style.setProperty("--font-family-iching", value);
+        else root.style.removeProperty("--font-family-iching");
+      }
       if (families.length) {
-        root.style.setProperty(`--font-custom-${stack}`, families.map((family) => `"${family}"`).join(", "));
+        root.style.setProperty(`--font-custom-${stack}`, value);
       } else if (coreStackValues[stack]) {
         root.style.setProperty(`--font-custom-${stack}`, coreStackValues[stack]);
       } else {
@@ -270,7 +279,7 @@
         <div class="settings-panel settings-panel-wide">
           <div class="settings-panel-head">
             <strong>Fonts</strong>
-            <span>Upload font files and choose which families the site uses. Built-in fonts stay as fallbacks; symbol fonts such as I Ching and Enochian glyphs are still managed by the built-in catalog.</span>
+            <span>Greek, Hebrew, I Ching, and Enochian ship with this plugin. Assign a different upload to swap one out. Empty stacks fall back to the built-in faces.</span>
           </div>
           <div class="font-manager-status" aria-live="polite"></div>
           <div class="font-manager-upload"></div>

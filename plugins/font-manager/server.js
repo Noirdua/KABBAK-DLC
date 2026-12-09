@@ -3,17 +3,62 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const STACKS = Object.freeze(["main", "display", "arabic", "enochian", "cjk"]);
-const SCRIPTS = Object.freeze(["latin", "hebrew", "greek", "arabic", "enochian", "cjk", "custom"]);
+const STACKS = Object.freeze(["main", "display", "hebrew", "greek", "iching", "arabic", "enochian", "cjk"]);
+const SCRIPTS = Object.freeze(["latin", "hebrew", "greek", "iching", "arabic", "enochian", "cjk", "custom"]);
 const SCRIPT_RANGES = Object.freeze({
   latin: "U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F",
   hebrew: "U+0590-05FF,U+FB1D-FB4F",
   greek: "U+0370-03FF,U+1F00-1FFF",
   arabic: "U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF",
-  enochian: "U+1680-169F",
+  iching: "",
+  enochian: "",
   cjk: "U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF",
   custom: ""
 });
+const STOCK_FONTS = Object.freeze([
+  {
+    id: "stock-hebrew",
+    family: "Noto Sans Hebrew",
+    file: "noto-sans-hebrew-hebrew-400-normal.woff2",
+    script: "hebrew",
+    weight: 400,
+    style: "normal"
+  },
+  {
+    id: "stock-hebrew-latin",
+    family: "Noto Sans Hebrew",
+    file: "noto-sans-hebrew-latin-400-normal.woff2",
+    script: "latin",
+    weight: 400,
+    style: "normal"
+  },
+  {
+    id: "stock-greek",
+    family: "Noto Serif Greek",
+    file: "noto-serif-greek-400-normal.woff2",
+    script: "greek",
+    weight: 400,
+    style: "normal"
+  },
+  {
+    id: "stock-iching",
+    family: "IChing",
+    file: "IChing.ttf",
+    script: "iching",
+    weight: 400,
+    style: "normal",
+    symbol: true
+  },
+  {
+    id: "stock-enochian",
+    family: "Enochian",
+    file: "Enochian.ttf",
+    script: "enochian",
+    weight: 400,
+    style: "normal",
+    symbol: true
+  }
+]);
 const FONT_TYPES = Object.freeze({
   ".ttf": { format: "truetype", contentType: "font/ttf", magic: ["00010000", "74727565", "74797031"] },
   ".otf": { format: "opentype", contentType: "font/otf", magic: ["4f54544f"] },
@@ -99,6 +144,46 @@ module.exports = function register(router, ctx) {
 
   const fontsDir = path.join(ctx.mediaDir, "fonts");
   const fontsPath = path.join(ctx.dataDir, "fonts.json");
+  const stockDir = path.join(__dirname, "fonts");
+
+  function ensureStockFonts() {
+    fs.mkdirSync(fontsDir, { recursive: true });
+    const fonts = readFonts();
+    let changed = false;
+    for (const stock of STOCK_FONTS) {
+      const source = path.join(stockDir, stock.file);
+      const target = path.join(fontsDir, stock.file);
+      if (fs.existsSync(source) && !fs.existsSync(target)) {
+        fs.copyFileSync(source, target);
+      }
+      if (fonts.some((font) => font.id === stock.id)) continue;
+      if (!fs.existsSync(target)) continue;
+      fonts.push({
+        ...stock,
+        stock: true,
+        unicodeRange: stock.symbol ? "" : (SCRIPT_RANGES[stock.script] || ""),
+        size: fs.statSync(target).size,
+        createdAt: new Date().toISOString()
+      });
+      changed = true;
+    }
+    if (changed) writeFonts(fonts);
+    const config = ctx.readConfig() || {};
+    if (!config.stockSeeded) {
+      const seeded = readFonts();
+      const ids = new Set(seeded.map((font) => font.id));
+      const assignments = readAssignments(seeded);
+      if (ids.has("stock-hebrew") && !assignments.hebrew.length) {
+        assignments.hebrew = ["stock-hebrew", "stock-hebrew-latin"].filter((id) => ids.has(id));
+      }
+      if (ids.has("stock-greek") && !assignments.greek.length) assignments.greek = ["stock-greek"];
+      if (ids.has("stock-iching") && !assignments.iching.length) assignments.iching = ["stock-iching"];
+      if (ids.has("stock-enochian") && !assignments.enochian.length) assignments.enochian = ["stock-enochian"];
+      writeAssignments(assignments);
+      ctx.writeConfig({ ...ctx.readConfig(), stockSeeded: true });
+    }
+    return readFonts();
+  }
 
   function readFonts() {
     try {
@@ -262,8 +347,10 @@ module.exports = function register(router, ctx) {
     return { fonts: nextFonts.map(publicFont), assignments };
   }
 
+  ensureStockFonts();
+
   router.get("/fonts", requireApiKey, (_request, response) => {
-    const fonts = readFonts()
+    const fonts = ensureStockFonts()
       .slice()
       .sort((left, right) => String(left.family).localeCompare(String(right.family)) || String(left.file).localeCompare(String(right.file)));
     response.apiSuccess({

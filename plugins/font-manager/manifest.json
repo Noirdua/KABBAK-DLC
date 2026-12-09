@@ -2,8 +2,8 @@
   "id": "font-manager",
   "name": "Font Manager",
   "kind": "gui",
-  "version": "1.0.0",
-  "description": "Upload font files and choose which families the main text, headings, Arabic, Enochian, and CJK areas use. Built-in fonts remain as fallbacks.",
+  "version": "1.1.0",
+  "description": "Ships Hebrew, Greek, I Ching, and Enochian faces, and lets you upload a replacement for any of those slots or for the main text.",
   "entry": "font-manager.js",
   "css": "font-manager.css",
   "section": {
