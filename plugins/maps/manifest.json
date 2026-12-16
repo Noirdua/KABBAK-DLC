@@ -1,0 +1,16 @@
+{
+  "id": "maps",
+  "name": "Maps",
+  "kind": "gui",
+  "version": "1.0.0",
+  "description": "Personal map on a free OpenStreetMap base. Add custom layers and pins, measure distances, use GPS, and plot journal entries that have a location.",
+  "entry": "maps.js",
+  "css": "maps.css",
+  "section": {
+    "id": "maps",
+    "label": "Maps"
+  },
+  "server": {
+    "entry": "server.js"
+  }
+}

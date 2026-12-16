@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16",
+      "notes": [
+        "Personal map on OpenStreetMap tiles, with GPS, a scale, and a click-to-measure tool.",
+        "Custom layers and pins (water fountains, street libraries, or any name you add).",
+        "Journal entries saved with a location, and the profile home location, can be shown on the map."
+      ]
+    }
+  ]
+}

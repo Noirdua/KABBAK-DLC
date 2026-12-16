@@ -331,6 +331,13 @@
       "children": []
     },
     {
+      "id": "open-maps",
+      "label": "Maps",
+      "enabled": true,
+      "keywords": "map, gps, places, journal, distance",
+      "children": []
+    },
+    {
       "id": "holidays",
       "label": "Holidays",
       "enabled": true,
